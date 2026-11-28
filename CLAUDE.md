@@ -49,7 +49,7 @@ Next.js 코드를 작성하기 전에 아래 지침을 따른다.
 - 프로필
   - 이름: 공동체
   - 한 줄 소개: 세계 최강 바이브코더
-  - 프로필 사진: 이미지 미정 (더미 이미지 `public/avatar-placeholder.svg`)
+  - 프로필 사진: `public/avatar.png` (GitHub 계정 choice821207-spec의 프로필 이미지)
 - 링크 (카드 순서대로)
   - GitHub: https://github.com/choice821207-spec
   - LinkedIn: https://linkedin.com/in/claudecode-gilbut

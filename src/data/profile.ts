@@ -8,12 +8,12 @@ export type ProfileLink = {
   icon: LinkIconName;
 };
 
-// TODO: 프로필 사진(더미 이미지)과 Blog 주소를 실제 값으로 교체한다.
+// TODO: Blog 주소를 실제 값으로 교체한다.
 export const profile: { name: string; bio: string; photo: string | null } = {
   name: "공동체",
   bio: "세계 최강 바이브코더",
   // 실제 사진은 public/에 넣고 "/파일이름"으로 지정. null이면 이니셜 아바타를 표시한다.
-  photo: "/avatar-placeholder.svg",
+  photo: "/avatar.png",
 };
 
 export const links: ProfileLink[] = [
