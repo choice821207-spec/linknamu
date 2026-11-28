@@ -10,7 +10,7 @@
 - **출시 범위:** 핵심 기능을 갖춘 웹 서비스 (모바일 반응형)
 - **핵심 기능**
   - 프로필: 이름, 한 줄 소개, 프로필 사진 표시
-  - 링크 카드: SNS, 블로그 링크를 카드 형태로 나열, 클릭 가능
+  - 링크 카드: SNS, 블로그, 이메일 링크를 카드 형태로 나열, 클릭 가능
   - 클릭 수 집계: 링크별 클릭 횟수 기록
 
 **기술 구성:** Next.js 16 (App Router, TypeScript, `src/` 디렉터리, npm). 스타일은 `src/app/globals.css`에 작성한다. 클릭 수는 Supabase REST API를 `fetch`로 호출해 저장하며, DB 설정은 `supabase.sql`에 있다. 루트의 `index.html`은 Next.js 전환 전의 정적 버전으로, 앱에서 사용하지 않으며 수정하지 않는다.
@@ -53,11 +53,12 @@ Next.js 코드를 작성하기 전에 아래 지침을 따른다.
 - 링크 (카드 순서대로)
   - GitHub: https://github.com/choice821207-spec
   - LinkedIn: https://linkedin.com/in/claudecode-gilbut
+  - 이메일: `mailto:user@example.com` (임시 주소)
 
 ## 컴포넌트 상세
 
 - **프로필 사진:** 원형으로 표시한다
-- **링크 카드:** 아이콘 + 레이블, 컨테이너 너비로 세로 나열한다. 카드 전체가 클릭 영역이며 새 탭에서 연다(`rel="noopener noreferrer"`). 흰색 반투명 배경, 부드러운 그림자, 흐린 테두리 (glassmorphism). 마우스를 올리면 부드럽게 살짝 떠오르는 트랜지션
+- **링크 카드:** 아이콘 + 레이블, 컨테이너 너비로 세로 나열한다. 카드 전체가 클릭 영역이며 새 탭에서 연다(`rel="noopener noreferrer"`). 이메일(`mailto:`) 카드는 새 탭 없이 메일 앱을 연다. 흰색 반투명 배경, 부드러운 그림자, 흐린 테두리 (glassmorphism). 마우스를 올리면 부드럽게 살짝 떠오르는 트랜지션
 - **클릭 수 집계:** 링크별 방문자 전체 클릭 횟수를 Supabase에 저장하고 카드 오른쪽에 표시한다. `.env.local`의 `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`가 비어 있으면 "클릭 –"로 표시하고 집계하지 않는다. 공개용 키만 넣고 secret/service_role 키는 넣지 않는다. 링크를 추가할 때는 `src/data/profile.ts`의 `id`와 `supabase.sql`의 `link_id`를 함께 추가한다
 - **반응형:** 480px 이하 모바일 화면에서도 레이아웃이 깨지지 않아야 한다
 

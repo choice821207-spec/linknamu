@@ -8,7 +8,7 @@ create table if not exists public.link_clicks (
 
 -- src/data/profile.ts의 링크 id와 같아야 한다. 링크를 추가하면 여기에도 추가한다.
 insert into public.link_clicks (link_id)
-values ('github'), ('linkedin')
+values ('github'), ('linkedin'), ('email')
 on conflict (link_id) do nothing;
 
 -- 방문자는 읽기만 가능하다. 직접 추가, 수정, 삭제는 할 수 없다.

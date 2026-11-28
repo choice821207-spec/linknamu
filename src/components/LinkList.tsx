@@ -47,7 +47,8 @@ export default function LinkList({ links }: { links: ProfileLink[] }) {
           key={link.id}
           className="link-card"
           href={link.href}
-          target="_blank"
+          // 이메일 링크는 빈 탭이 남지 않도록 새 탭을 쓰지 않는다.
+          target={link.href.startsWith("mailto:") ? undefined : "_blank"}
           rel="noopener noreferrer"
           onClick={() => handleClick(link.id)}
           // 마우스 가운데 버튼으로 새 탭을 여는 경우

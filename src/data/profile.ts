@@ -1,4 +1,4 @@
-export type LinkIconName = "github" | "linkedin" | "blog";
+export type LinkIconName = "github" | "linkedin" | "blog" | "email";
 
 export type ProfileLink = {
   /** supabase.sql의 link_clicks.link_id와 같아야 한다 */
@@ -18,4 +18,6 @@ export const profile: { name: string; bio: string; photo: string | null } = {
 export const links: ProfileLink[] = [
   { id: "github", label: "GitHub", href: "https://github.com/choice821207-spec", icon: "github" },
   { id: "linkedin", label: "LinkedIn", href: "https://linkedin.com/in/claudecode-gilbut", icon: "linkedin" },
+  // TODO: 실제 이메일 주소로 교체
+  { id: "email", label: "이메일", href: "mailto:user@example.com", icon: "email" },
 ];
