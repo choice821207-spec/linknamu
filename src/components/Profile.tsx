@@ -6,7 +6,7 @@ export default function Profile({ name, bio, photo }: Props) {
   return (
     <header className="profile">
       {photo ? (
-        <Image className="avatar" src={photo} alt={`${name} 프로필 사진`} width={128} height={128} preload />
+        <Image className="avatar" src={photo} alt={`${name} 프로필 사진`} width={128} height={128} preload unoptimized={photo.startsWith("https://")} />
       ) : (
         <div className="avatar" aria-hidden="true">
           {name.charAt(0)}

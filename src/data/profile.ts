@@ -11,9 +11,9 @@ export type ProfileLink = {
 // TODO: Blog 주소를 실제 값으로 교체한다.
 export const profile: { name: string; bio: string; photo: string | null } = {
   name: "공동체",
-  bio: "세계 최강 바이브코더",
+  bio: "풀스택 개발자 : 요즘에는 AI 개발에 관심이 많아요.",
   // 실제 사진은 public/에 넣고 "/파일이름"으로 지정. null이면 이니셜 아바타를 표시한다.
-  photo: "/avatar.png",
+  photo: "https://placehold.co/150x150/orange/white",
 };
 
 export const links: ProfileLink[] = [
