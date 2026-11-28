@@ -1,0 +1,71 @@
+# CLAUDE.md
+
+이 파일은 Claude Code가 이 디렉터리에서 작업할 때 따라야 할 지침입니다.
+
+## 프로젝트 개요
+
+**링크나무**: 내 모든 링크를 한 페이지에 모아두고, 하나의 URL로 공유하는 서비스. 요구사항은 [PRD.md](PRD.md)를 기준으로 한다.
+
+- **타깃 사용자:** SNS에 여러 링크를 공유하고 싶은 개인 창작자, 개발자, 프리랜서
+- **출시 범위:** 핵심 기능을 갖춘 웹 서비스 (모바일 반응형)
+- **핵심 기능**
+  - 프로필: 이름, 한 줄 소개, 프로필 사진 표시
+  - 링크 카드: SNS, 블로그 링크를 카드 형태로 나열, 클릭 가능
+  - 클릭 수 집계: 링크별 클릭 횟수 기록
+
+**기술 구성:** Next.js 16 (App Router, TypeScript, `src/` 디렉터리, npm). 스타일은 `src/app/globals.css`에 작성한다. 클릭 수는 Supabase REST API를 `fetch`로 호출해 저장하며, DB 설정은 `supabase.sql`에 있다. 루트의 `index.html`은 Next.js 전환 전의 정적 버전으로, 앱에서 사용하지 않으며 수정하지 않는다.
+
+## 명령어
+
+- 개발 서버: `npm run dev` (http://localhost:3000)
+- 린트: `npm run lint`
+- 빌드: `npm run build`, 빌드 결과 실행: `npm start`
+- 테스트는 아직 없다.
+
+## 구조
+
+- `src/app/`: 레이아웃(`layout.tsx`), 페이지(`page.tsx`), 전역 스타일
+- `src/components/`: `Profile`(서버), `LinkList`(클라이언트, 클릭 수 표시와 기록), `LinkIcon`
+- `src/data/profile.ts`: 프로필과 링크 데이터
+- `src/lib/clicks.ts`: Supabase 호출
+
+Next.js 코드를 작성하기 전에 아래 지침을 따른다.
+
+@AGENTS.md
+
+**미정 사항:** 편집 방법, 사용자 범위, 배포 위치는 정해지지 않았다(PRD.md의 "미정 사항" 참고). 이 항목에 의존하는 작업은 임의로 정하지 말고 먼저 사용자에게 확인한다.
+
+## 디자인 규칙
+
+- **톤:** Linear, Vercel 랜딩 페이지처럼 모던하고 깔끔한 라이트 테마
+- **색상:** 배경 그라데이션 `#F8FAFC` → `#E0F2FE`, 강조색 스카이블루 `#0EA5E9`, 본문 글자색 `#1E293B`
+- **폰트:** Pretendard, jsDelivr CDN으로 로드 (v1.3.9 dynamic subset, `https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css`)
+- **레이아웃:** 한 페이지를 화면 가로 중앙에 배치한다. 위에서부터 프로필(프로필 사진 → 이름 → 한 줄 소개, 가운데 정렬) → 링크 카드 목록 순서
+
+## 콘텐츠
+
+`src/data/profile.ts`에 있는 값이다.
+
+- 프로필
+  - 이름: 공동체
+  - 한 줄 소개: 세계 최강 바이브코더
+  - 프로필 사진: 이미지 미정 (더미 이미지 `public/avatar-placeholder.svg`)
+- 링크 (카드 순서대로)
+  - GitHub: https://github.com/choice821207-spec
+  - LinkedIn: https://linkedin.com/in/claudecode-gilbut
+  - Blog: 주소 미정 (현재 `href: "#"`)
+
+## 컴포넌트 상세
+
+- **프로필 사진:** 원형으로 표시한다
+- **링크 카드:** 아이콘 + 레이블, 컨테이너 너비로 세로 나열한다. 카드 전체가 클릭 영역이며 새 탭에서 연다(`rel="noopener noreferrer"`). 흰색 반투명 배경, 부드러운 그림자, 흐린 테두리 (glassmorphism). 마우스를 올리면 부드럽게 살짝 떠오르는 트랜지션
+- **클릭 수 집계:** 링크별 방문자 전체 클릭 횟수를 Supabase에 저장하고 카드 오른쪽에 표시한다. `.env.local`의 `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`가 비어 있으면 "클릭 –"로 표시하고 집계하지 않는다. 공개용 키만 넣고 secret/service_role 키는 넣지 않는다. 링크를 추가할 때는 `src/data/profile.ts`의 `id`와 `supabase.sql`의 `link_id`를 함께 추가한다
+- **반응형:** 480px 이하 모바일 화면에서도 레이아웃이 깨지지 않아야 한다
+
+## 작업 시 주의
+
+- `.env.local`은 커밋하지 않는다.
+- PRD.md에 없는 기능은 임의로 추가하지 않는다.
+- 요구사항이 바뀌면 PRD.md를 먼저 고치고 이 문서를 맞춘다.
+- 위 색상, 폰트, 콘텐츠를 바꿀 때는 이 문서도 함께 갱신한다.
+- 경로에 한글과 공백이 있으므로 셸 명령에서는 경로를 따옴표로 감싼다. (Windows 10, PowerShell과 Git Bash 사용 가능)

@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>공동체 | 링크나무</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css" rel="stylesheet">
+  <style>
+    :root {
+      --bg-from: #F8FAFC;
+      --bg-to: #E0F2FE;
+      --accent: #0EA5E9;
+      --text: #1E293B;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 56px 24px;
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans KR", sans-serif;
+      color: var(--text);
+      background: linear-gradient(135deg, var(--bg-from) 0%, var(--bg-to) 100%);
+      background-attachment: fixed;
+    }
+
+    .page {
+      width: 100%;
+      max-width: 420px;
+    }
+
+    .profile {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .avatar {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      object-fit: cover;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 34px;
+      font-weight: 700;
+      color: #fff;
+      background: linear-gradient(135deg, #38BDF8, var(--accent));
+      box-shadow: 0 6px 16px rgba(14, 165, 233, 0.35);
+    }
+
+    h1 {
+      margin-top: 20px;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      overflow-wrap: anywhere;
+    }
+
+    .bio {
+      margin-top: 8px;
+      font-size: 16px;
+      line-height: 1.6;
+      opacity: 0.8;
+      overflow-wrap: anywhere;
+    }
+
+    .links {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-top: 32px;
+    }
+
+    .link-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      padding: 18px 20px;
+      color: var(--text);
+      text-decoration: none;
+      background: rgba(255, 255, 255, 0.6);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 16px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+    }
+
+    .link-card:hover,
+    .link-card:focus-visible {
+      transform: translateY(-4px);
+      color: var(--accent);
+      border-color: var(--accent);
+      box-shadow: 0 14px 32px rgba(14, 165, 233, 0.18);
+    }
+
+    .link-card svg { flex-shrink: 0; width: 22px; height: 22px; fill: currentColor; }
+
+    .label {
+      flex: 1;
+      min-width: 0;
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .count {
+      flex-shrink: 0;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text);
+      opacity: 0.6;
+      font-variant-numeric: tabular-nums;
+    }
+
+    @media (max-width: 480px) {
+      body { padding: 40px 16px; }
+      .avatar { width: 80px; height: 80px; font-size: 28px; }
+      h1 { font-size: 24px; }
+      .bio { font-size: 15px; }
+      .link-card { padding: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="profile">
+      <!-- TODO: 프로필 사진이 준비되면 아래 div를 <img class="avatar" src="사진 경로" alt="공동체 프로필 사진">으로 교체 -->
+      <div class="avatar" aria-hidden="true">공</div>
+      <h1>공동체</h1>
+      <p class="bio">세계 최강 바이브코더</p>
+    </header>
+
+    <!-- data-link-id는 Supabase link_clicks 테이블의 link_id와 같아야 한다 (supabase.sql) -->
+    <nav class="links" aria-label="링크">
+      <a class="link-card" data-link-id="github" href="https://github.com/claudecode-gilbut" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+        <span class="label">GitHub</span>
+        <span class="count">클릭 –</span>
+      </a>
+      <a class="link-card" data-link-id="linkedin" href="https://linkedin.com/in/claudecode-gilbut" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>
+        <span class="label">LinkedIn</span>
+        <span class="count">클릭 –</span>
+      </a>
+      <a class="link-card" data-link-id="blog" href="#" target="_blank" rel="noopener noreferrer"><!-- TODO: 블로그 주소로 교체 -->
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25ZM20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83Z"/></svg>
+        <span class="label">블로그</span>
+        <span class="count">클릭 –</span>
+      </a>
+    </nav>
+  </main>
+
+  <script>
+    // Supabase 설정: Project URL과 공개용 키(publishable 또는 anon)를 넣는다.
+    // secret / service_role 키는 절대 넣지 않는다. 비어 있으면 집계하지 않는다.
+    const SUPABASE_URL = "";
+    const SUPABASE_KEY = "";
+
+    const cards = document.querySelectorAll(".link-card[data-link-id]");
+    const counts = {};
+
+    function showCount(linkId, count) {
+      // 응답 순서가 뒤바뀌어도 숫자가 줄어들지 않게 한다.
+      counts[linkId] = Math.max(counts[linkId] || 0, Number(count) || 0);
+      const card = document.querySelector(`.link-card[data-link-id="${linkId}"]`);
+      if (card) {
+        card.querySelector(".count").textContent = `클릭 ${counts[linkId].toLocaleString("ko-KR")}회`;
+      }
+    }
+
+    async function request(path, options = {}) {
+      const response = await fetch(`${SUPABASE_URL.replace(/\/+$/, "")}/rest/v1/${path}`, {
+        ...options,
+        headers: { apikey: SUPABASE_KEY, "Content-Type": "application/json" }
+      });
+      if (!response.ok) throw new Error(`Supabase 요청 실패: ${response.status}`);
+      return response.json();
+    }
+
+    async function loadCounts() {
+      const rows = await request("link_clicks?select=link_id,count", { cache: "no-store" });
+      rows.forEach(row => showCount(row.link_id, row.count));
+    }
+
+    async function recordClick(linkId) {
+      // keepalive: 페이지를 벗어나도 요청이 끝까지 전송된다.
+      const count = await request("rpc/increment_click", {
+        method: "POST",
+        keepalive: true,
+        body: JSON.stringify({ p_link_id: linkId })
+      });
+      if (count !== null) showCount(linkId, count);
+    }
+
+    if (SUPABASE_URL && SUPABASE_KEY) {
+      cards.forEach(card => {
+        const handle = () => recordClick(card.dataset.linkId).catch(console.error);
+        card.addEventListener("click", handle);
+        // 마우스 가운데 버튼으로 새 탭을 여는 경우
+        card.addEventListener("auxclick", event => {
+          if (event.button === 1) handle();
+        });
+      });
+
+      loadCounts().catch(console.error);
+      // 뒤로 가기로 돌아왔을 때 다시 읽는다.
+      window.addEventListener("pageshow", event => {
+        if (event.persisted) loadCounts().catch(console.error);
+      });
+    }
+  </script>
+</body>
+</html>
