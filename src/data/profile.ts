@@ -13,7 +13,7 @@ export const profile: { name: string; bio: string; photo: string | null } = {
   name: "공동체",
   bio: "풀스택 개발자 : 요즘에는 AI 개발에 관심이 많아요.",
   // 실제 사진은 public/에 넣고 "/파일이름"으로 지정. null이면 이니셜 아바타를 표시한다.
-  photo: "https://placehold.co/150x150/orange/white",
+  photo: "/profile.jpg",
 };
 
 export const links: ProfileLink[] = [
