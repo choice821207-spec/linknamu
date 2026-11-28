@@ -8,7 +8,6 @@ export type ProfileLink = {
   icon: LinkIconName;
 };
 
-// TODO: Blog 주소를 실제 값으로 교체한다.
 export const profile: { name: string; bio: string; photo: string | null } = {
   name: "공동체",
   bio: "풀스택 개발자 : 요즘에는 AI 개발에 관심이 많아요.",
@@ -19,5 +18,4 @@ export const profile: { name: string; bio: string; photo: string | null } = {
 export const links: ProfileLink[] = [
   { id: "github", label: "GitHub", href: "https://github.com/choice821207-spec", icon: "github" },
   { id: "linkedin", label: "LinkedIn", href: "https://linkedin.com/in/claudecode-gilbut", icon: "linkedin" },
-  { id: "blog", label: "Blog", href: "#", icon: "blog" },
 ];

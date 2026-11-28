@@ -53,7 +53,6 @@ Next.js 코드를 작성하기 전에 아래 지침을 따른다.
 - 링크 (카드 순서대로)
   - GitHub: https://github.com/choice821207-spec
   - LinkedIn: https://linkedin.com/in/claudecode-gilbut
-  - Blog: 주소 미정 (현재 `href: "#"`)
 
 ## 컴포넌트 상세
 
