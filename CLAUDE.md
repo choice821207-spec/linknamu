@@ -13,7 +13,7 @@
   - 링크 카드: SNS, 블로그, 이메일 링크를 카드 형태로 나열, 클릭 가능
   - 클릭 수 집계: 링크별 클릭 횟수 기록
 
-**기술 구성:** Next.js 16 (App Router, TypeScript, `src/` 디렉터리, npm). 스타일은 `src/app/globals.css`에 작성한다. 클릭 수는 Supabase REST API를 `fetch`로 호출해 저장하며, DB 설정은 `supabase.sql`에 있다. 루트의 `index.html`은 Next.js 전환 전의 정적 버전으로, 앱에서 사용하지 않으며 수정하지 않는다.
+**기술 구성:** Next.js 16 (App Router, TypeScript, `src/` 디렉터리, npm). 스타일은 `src/app/globals.css`에 작성한다. 클릭 수는 MongoDB(`mongodb` 드라이버)에 저장한다. 브라우저는 Route Handler `/api/clicks`를 호출하고, 서버만 `MONGODB_URI`로 DB에 접속한다. 루트의 `index.html`은 Next.js 전환 전의 정적 버전으로, 앱에서 사용하지 않으며 수정하지 않는다.
 
 ## 명령어
 
@@ -25,9 +25,11 @@
 ## 구조
 
 - `src/app/`: 레이아웃(`layout.tsx`), 페이지(`page.tsx`), 전역 스타일
+- `src/app/api/clicks/route.ts`: `GET`은 모든 링크의 클릭 수를 `{ [id]: count }`로 반환, `POST { id }`는 해당 링크를 1 늘리고 `{ id, count }` 반환. `profile.ts`에 없는 id는 400
 - `src/components/`: `Profile`(서버), `LinkList`(클라이언트, 클릭 수 표시와 기록), `LinkIcon`
 - `src/data/profile.ts`: 프로필과 링크 데이터
-- `src/lib/clicks.ts`: Supabase 호출
+- `src/lib/clicks.ts`: 브라우저에서 `/api/clicks` 호출
+- `src/lib/mongodb.ts`: 서버 전용 MongoDB 연결. URI의 데이터베이스(`/linknamu`)의 `link_clicks` 컬렉션, 문서는 `{ _id: 링크 id, count }`
 
 Next.js 코드를 작성하기 전에 아래 지침을 따른다.
 
@@ -59,7 +61,7 @@ Next.js 코드를 작성하기 전에 아래 지침을 따른다.
 
 - **프로필 사진:** 원형, 흰 테두리와 겹친 그림자로 살짝 입체감을 준다
 - **링크 카드:** 아이콘 + 레이블, 컨테이너 너비로 세로 나열한다. 카드 전체가 클릭 영역이며 새 탭에서 연다(`rel="noopener noreferrer"`). 이메일(`mailto:`) 카드는 새 탭 없이 메일 앱을 연다. 흰색 반투명 배경, 배경 흐림, 밝은 테두리, 부드러운 그림자(glassmorphism), 둥근 모서리. 호버는 2px 떠오르는 정도로 절제하고 `prefers-reduced-motion`에서는 움직이지 않는다
-- **클릭 수 집계:** 링크별 방문자 전체 클릭 횟수를 Supabase에 저장하고 카드 오른쪽에 표시한다. `.env.local`의 `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`가 비어 있으면 "클릭 –"로 표시하고 집계하지 않는다. 공개용 키만 넣고 secret/service_role 키는 넣지 않는다. 링크를 추가할 때는 `src/data/profile.ts`의 `id`와 `supabase.sql`의 `link_id`를 함께 추가한다
+- **클릭 수 집계:** 링크별 방문자 전체 클릭 횟수를 MongoDB에 저장한다. 카드를 누르면 1 늘어나고, 페이지가 열릴 때 모든 링크의 값을 한 번에 가져와 카드 오른쪽에 작은 글자로 "42회"처럼 표시한다. 받기 전이나 기록이 없으면 "0회". `.env.local`의 `MONGODB_URI`는 비밀번호가 들어 있으므로 서버에서만 쓰고 `NEXT_PUBLIC_` 접두사를 붙이지 않는다. 비어 있거나 연결에 실패하면 API가 500을 반환하고 화면은 0회로 남는다. 링크를 추가할 때는 `profile.ts`에 `id`만 추가하면 첫 클릭 때 문서가 생긴다
 - **반응형:** 480px 이하 모바일 화면에서도 레이아웃이 깨지지 않아야 한다
 
 ## 작업 시 주의

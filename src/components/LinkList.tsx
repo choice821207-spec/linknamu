@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import type { ProfileLink } from "@/data/profile";
-import { fetchCounts, isClickTrackingEnabled, recordClick } from "@/lib/clicks";
+import { fetchCounts, recordClick } from "@/lib/clicks";
 import LinkIcon from "./LinkIcon";
 
 export default function LinkList({ links }: { links: ProfileLink[] }) {
@@ -14,11 +14,9 @@ export default function LinkList({ links }: { links: ProfileLink[] }) {
   }, []);
 
   useEffect(() => {
-    if (!isClickTrackingEnabled) return;
-
     const load = () =>
       fetchCounts()
-        .then((rows) => rows.forEach((row) => updateCount(row.link_id, row.count)))
+        .then((counts) => Object.entries(counts).forEach(([id, count]) => updateCount(id, count)))
         .catch(console.error);
 
     load();
@@ -32,11 +30,8 @@ export default function LinkList({ links }: { links: ProfileLink[] }) {
   }, [updateCount]);
 
   const handleClick = (id: string) => {
-    if (!isClickTrackingEnabled) return;
     recordClick(id)
-      .then((count) => {
-        if (count !== null) updateCount(id, count);
-      })
+      .then((count) => updateCount(id, count))
       .catch(console.error);
   };
 
@@ -59,7 +54,8 @@ export default function LinkList({ links }: { links: ProfileLink[] }) {
           <LinkIcon name={link.icon} />
           <span className="label">{link.label}</span>
           <span className="count">
-            {counts[link.id] === undefined ? "클릭 –" : `클릭 ${counts[link.id].toLocaleString("ko-KR")}회`}
+            {/* 데이터를 받기 전이나 기록이 없는 링크는 0회 */}
+            {(counts[link.id] ?? 0).toLocaleString("ko-KR")}회
           </span>
         </a>
       ))}

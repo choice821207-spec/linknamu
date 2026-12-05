@@ -1,7 +1,7 @@
 export type LinkIconName = "github" | "linkedin" | "blog" | "email";
 
 export type ProfileLink = {
-  /** supabase.sql의 link_clicks.link_id와 같아야 한다 */
+  /** MongoDB link_clicks 컬렉션 문서의 _id로 쓰인다. 바꾸면 기존 클릭 수와 연결이 끊긴다 */
   id: string;
   label: string;
   href: string;
